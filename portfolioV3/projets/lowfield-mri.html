@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lowfield MRI — Ahmed Sayeh</title>
+    <meta name="description" content="Simuler une IRM bas champ, du k-space à l&#x27;image, et récupérer une image exploitable quand le signal est faible.">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:title" content="Lowfield MRI — Ahmed Sayeh">
+    <meta property="og:description" content="Simuler une IRM bas champ, du k-space à l&#x27;image, et récupérer une image exploitable quand le signal est faible.">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='central' text-anchor='middle' font-family='monospace' font-size='30' font-weight='700' fill='%23fff'%3EAS%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/projet.css">
+</head>
+<body>
+    <nav>
+        <div class="bar">
+            <a class="name" href="../index.html">Ahmed Sayeh</a>
+            <ul>
+                <li><a href="../index.html#work">Projets</a></li>
+                <li><a href="../index.html#about">À propos</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="wrap">
+            <a class="back mono" href="../index.html#work">← Tous les projets</a>
+            <header class="hero">
+                <p class="eyebrow mono">Projet · Simulation</p>
+                <h1>Lowfield MRI</h1>
+                <p class="sub">Simuler une IRM bas champ, du k-space à l'image, et récupérer une image exploitable quand le signal est faible.</p>
+                <div class="cta"><a class="btn btn--solid" href="https://github.com/ahmvdd/lowfield-mri-sim" target="_blank" rel="noopener">Voir le code ↗</a></div>
+            </header>
+            <div class="cover"><img src="../img/projets/lowfield-mri/resultats.jpg" alt="Lowfield MRI"></div>
+            <dl class="facts"><div><dt>Problème</dt><dd>Signal faible, bruit constant</dd></div><div><dt>Référence</dt><dd>Fantôme Shepp-Logan</dd></div><div><dt>Métriques</dt><dd>PSNR et SSIM</dd></div><div><dt>Interface</dt><dd>Web (Streamlit) et ligne de commande</dd></div></dl>
+            <section class="row rv"><h2>Le contexte</h2><div class="body"><p>Une IRM bas champ est plus légère et beaucoup moins chère qu'une IRM classique, mais son signal est bien plus faible alors que le bruit électronique reste le même : l'image est noyée dans le bruit.</p><p>Ce projet reproduit ce problème en simulation et montre comment récupérer une image exploitable.</p></div></section><section class="row rv"><h2>Les écrans</h2><div class="body"><div class="shots"><figure class="shot rv"><button type="button" data-src="../img/projets/lowfield-mri/resultats.jpg" aria-label="Agrandir : Résultats, k-space complet"><img src="../img/projets/lowfield-mri/resultats.jpg" alt="Résultats, k-space complet" loading="lazy"></button><figcaption>Résultats, k-space complet</figcaption></figure><figure class="shot rv"><button type="button" data-src="../img/projets/lowfield-mri/sous-echantillonnage.jpg" aria-label="Agrandir : Résultats, sous-échantillonnage ×2"><img src="../img/projets/lowfield-mri/sous-echantillonnage.jpg" alt="Résultats, sous-échantillonnage ×2" loading="lazy"></button><figcaption>Résultats, sous-échantillonnage ×2</figcaption></figure></div></div></section><section class="row rv"><h2>Ce que c'est</h2><div class="body"><p>Une simulation Python qui part d'un fantôme Shepp-Logan, passe dans le k-space, ajoute un bruit calibré, puis reconstruit l'image. Une interface web permet de régler le SNR, le sous-échantillonnage, le nombre d'acquisitions et le débruitage, et d'en voir l'effet en direct.</p></div></section><section class="row rv"><h2>Comment fonctionne une IRM</h2><div class="body"><p>Une IRM ne prend pas de photo : elle écoute les atomes d'hydrogène du corps, puis reconstruit une image à partir de ce qu'elle a entendu.</p><p>Un aimant aligne les protons, une onde radio les bascule, ils renvoient un signal en revenant à l'équilibre, des gradients encodent la position, et le signal rangé dans le k-space est converti en image par une transformée de Fourier inverse.</p></div></section><section class="row rv"><h2>Ce que fait la simulation</h2><div class="body"><ol class="steps"><li class="rv"><span class="n">01</span><div><h3>Un fantôme Shepp-Logan</h3><p>L'image de référence standard en imagerie médicale.</p></div></li><li class="rv"><span class="n">02</span><div><h3>Passage dans le k-space</h3><p>Une FFT 2D : une IRM ne mesure pas une image, elle mesure ses fréquences spatiales. Le centre porte le contraste global, les bords les contours fins.</p></div></li><li class="rv"><span class="n">03</span><div><h3>Simulation du bas champ</h3><p>Ajout d'un bruit gaussien complexe dans le k-space, calibré pour obtenir un SNR donné.</p></div></li><li class="rv"><span class="n">04</span><div><h3>Sous-échantillonnage optionnel</h3><p>On n'acquiert qu'une partie des lignes de phase (le centre complet et des lignes aléatoires) pour accélérer l'examen.</p></div></li><li class="rv"><span class="n">05</span><div><h3>Reconstruction</h3><p>FFT inverse, par zero-filling.</p></div></li><li class="rv"><span class="n">06</span><div><h3>Récupération de la qualité</h3><p>Moyennage de plusieurs acquisitions (le bruit baisse en 1/√NEX, au prix d'un examen plus long) et débruitage par variation totale, qui lisse le bruit en gardant les contours.</p></div></li><li class="rv"><span class="n">07</span><div><h3>Mesure</h3><p>PSNR et SSIM par rapport à la vérité terrain.</p></div></li></ol></div></section><section class="row rv"><h2>Résultats</h2><div class="body"><table class="tbl"><thead><tr><th>k-space complet (SNR = 3, NEX = 8)</th><th>PSNR (dB)</th><th>SSIM</th></tr></thead><tbody><tr><td>Bas champ, 1 acquisition</td><td>21,4</td><td>0,21</td></tr><tr><td>Moyenne NEX = 8</td><td>30,4</td><td>0,41</td></tr><tr><td>NEX = 8 + débruitage TV</td><td>30,5</td><td>0,53</td></tr></tbody></table><table class="tbl"><thead><tr><th>Sous-échantillonné x2</th><th>PSNR (dB)</th><th>SSIM</th></tr></thead><tbody><tr><td>Bas champ, 1 acquisition</td><td>20,3</td><td>0,19</td></tr><tr><td>Moyenne NEX = 8</td><td>22,1</td><td>0,29</td></tr><tr><td>NEX = 8 + débruitage TV</td><td>22,0</td><td>0,41</td></tr></tbody></table><p>Le moyennage fait gagner environ 9 dB, conforme à la théorie. Avec le sous-échantillonnage x2, il ne gagne plus que 2 dB : l'information jamais mesurée ne réapparaît pas en moyennant. C'est tout le compromis entre vitesse et qualité.</p></div></section><section class="row rv"><h2>Stack</h2><div class="body"><ul class="tags"><li>Python</li><li>NumPy</li><li>scikit-image</li><li>Matplotlib</li><li>Streamlit</li></ul></div></section>
+            <nav class="pn" aria-label="Autres projets">
+                <a href="decode-courrier.html"><span class="mono">← Précédent</span><b>Décode ton courrier</b></a>
+                <a href="quant-lab.html"><span class="mono">Suivant →</span><b>Quant-Lab</b></a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="mono">
+        <div class="wrap"><span>© 2026 Ahmed Sayeh</span><a href="../index.html#contact">Contact</a></div>
+    </footer>
+
+    <div class="lb" id="lb" hidden><img alt=""></div>
+    <script>
+        (function () {
+            var lb = document.getElementById("lb");
+            if (lb) {
+                var im = lb.querySelector("img");
+                document.querySelectorAll(".shot button").forEach(function (b) {
+                    b.addEventListener("click", function () { im.src = b.dataset.src; lb.hidden = false; document.body.style.overflow = "hidden"; });
+                });
+                var close = function () { lb.hidden = true; document.body.style.overflow = ""; };
+                lb.addEventListener("click", close);
+                document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+            }
+        })();
+        (function () {
+            document.documentElement.classList.add("js");
+            var els = document.querySelectorAll(".rv");
+            if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                els.forEach(function (e) { e.classList.add("in"); });
+                return;
+            }
+            var io = new IntersectionObserver(function (es) {
+                es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+            }, { threshold: .12 });
+            els.forEach(function (e) { io.observe(e); });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiftly — Ahmed Sayeh</title>
+    <meta name="description" content="Application web de gestion de planning d&#x27;équipe, en ligne sur shiftly.site.">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:title" content="Shiftly — Ahmed Sayeh">
+    <meta property="og:description" content="Application web de gestion de planning d&#x27;équipe, en ligne sur shiftly.site.">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='central' text-anchor='middle' font-family='monospace' font-size='30' font-weight='700' fill='%23fff'%3EAS%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/projet.css">
+</head>
+<body>
+    <nav>
+        <div class="bar">
+            <a class="name" href="../index.html">Ahmed Sayeh</a>
+            <ul>
+                <li><a href="../index.html#work">Projets</a></li>
+                <li><a href="../index.html#about">À propos</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="wrap">
+            <a class="back mono" href="../index.html#work">← Tous les projets</a>
+            <header class="hero">
+                <p class="eyebrow mono">Projet · En production</p>
+                <h1>Shiftly</h1>
+                <p class="sub">Application web de gestion de planning d'équipe, en ligne sur shiftly.site.</p>
+                <div class="cta"><a class="btn btn--solid" href="https://www.shiftly.site/" target="_blank" rel="noopener">Voir le site ↗</a><a class="btn" href="https://github.com/ahmvdd/Mc-planning-front" target="_blank" rel="noopener">Code du front ↗</a><a class="btn" href="https://github.com/ahmvdd/Mc-planning-back" target="_blank" rel="noopener">Code de l'API ↗</a></div>
+            </header>
+            <div class="cover"><img src="../img/projets/shiftly/cover.jpg" alt="Shiftly"></div>
+            <dl class="facts"><div><dt>Statut</dt><dd>En production</dd></div><div><dt>Architecture</dt><dd>Front Next.js, API NestJS</dd></div><div><dt>Hébergement</dt><dd>Vercel et Render</dd></div><div><dt>Données</dt><dd>Isolées par organisation</dd></div></dl>
+            <section class="row rv"><h2>Le contexte</h2><div class="body"><p>Shiftly est une application de gestion de planning d'équipe, en ligne sur shiftly.site. Le projet est découpé en deux dépôts : un front-end Next.js et un back-end NestJS qui expose l'API.</p></div></section><section class="row rv"><h2>Les écrans</h2><div class="body"><div class="shots"><figure class="shot full rv"><button type="button" data-src="../img/projets/shiftly/hero.jpg" aria-label="Agrandir : Page d&#x27;accueil"><img src="../img/projets/shiftly/hero.jpg" alt="Page d&#x27;accueil" loading="lazy"></button><figcaption>Page d'accueil</figcaption></figure><figure class="shot rv"><button type="button" data-src="../img/projets/shiftly/accueil.jpg" aria-label="Agrandir : Le planning, en quelques clics"><img src="../img/projets/shiftly/accueil.jpg" alt="Le planning, en quelques clics" loading="lazy"></button><figcaption>Le planning, en quelques clics</figcaption></figure><figure class="shot rv"><button type="button" data-src="../img/projets/shiftly/planifier.jpg" aria-label="Agrandir : Planifier, guider, exécuter"><img src="../img/projets/shiftly/planifier.jpg" alt="Planifier, guider, exécuter" loading="lazy"></button><figcaption>Planifier, guider, exécuter</figcaption></figure><figure class="shot full rv"><button type="button" data-src="../img/projets/shiftly/securite.jpg" aria-label="Agrandir : Souveraineté des données"><img src="../img/projets/shiftly/securite.jpg" alt="Souveraineté des données" loading="lazy"></button><figcaption>Souveraineté des données</figcaption></figure><figure class="shot full rv"><button type="button" data-src="../img/projets/shiftly/tarifs.jpg" aria-label="Agrandir : Tarifs : un plan gratuit, un plan Pro"><img src="../img/projets/shiftly/tarifs.jpg" alt="Tarifs : un plan gratuit, un plan Pro" loading="lazy"></button><figcaption>Tarifs : un plan gratuit, un plan Pro</figcaption></figure></div></div></section><section class="row rv"><h2>Ce que c'est</h2><div class="body"><p>Un outil pour planifier les créneaux d'une équipe, pointer les heures, gérer les employés et traiter les demandes RH, avec des données isolées pour chaque organisation.</p></div></section><section class="row rv"><h2>Fonctionnalités</h2><div class="body"><ol class="steps"><li class="rv"><span class="n">01</span><div><h3>Multi-tenant</h3><p>Chaque organisation a ses données isolées.</p></div></li><li class="rv"><span class="n">02</span><div><h3>Authentification JWT</h3><p>Un access token de 15 minutes et un refresh token de 7 jours, renouvelé silencieusement côté client.</p></div></li><li class="rv"><span class="n">03</span><div><h3>Planning hebdomadaire</h3><p>Création, modification et suppression de créneaux, avec import CSV ou Excel.</p></div></li><li class="rv"><span class="n">04</span><div><h3>Pointage</h3><p>Manuel, ou par scan de QR code.</p></div></li><li class="rv"><span class="n">05</span><div><h3>Demandes RH</h3><p>Congés et documents, avec validation par l'administrateur.</p></div></li><li class="rv"><span class="n">06</span><div><h3>Gestion des employés</h3><p>CRUD complet, rôles et invitation par email.</p></div></li></ol></div></section><section class="row rv"><h2>Stack</h2><div class="body"><ul class="tags"><li>Next.js 16</li><li>TypeScript</li><li>Tailwind CSS v4</li><li>Framer Motion</li><li>NestJS</li><li>Prisma</li><li>PostgreSQL</li><li>Vercel</li><li>Render</li></ul></div></section>
+            <nav class="pn" aria-label="Autres projets">
+                <a href="trendpulse.html"><span class="mono">← Précédent</span><b>TrendPulse</b></a>
+                <a href="solvia.html"><span class="mono">Suivant →</span><b>Solvia</b></a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="mono">
+        <div class="wrap"><span>© 2026 Ahmed Sayeh</span><a href="../index.html#contact">Contact</a></div>
+    </footer>
+
+    <div class="lb" id="lb" hidden><img alt=""></div>
+    <script>
+        (function () {
+            var lb = document.getElementById("lb");
+            if (lb) {
+                var im = lb.querySelector("img");
+                document.querySelectorAll(".shot button").forEach(function (b) {
+                    b.addEventListener("click", function () { im.src = b.dataset.src; lb.hidden = false; document.body.style.overflow = "hidden"; });
+                });
+                var close = function () { lb.hidden = true; document.body.style.overflow = ""; };
+                lb.addEventListener("click", close);
+                document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+            }
+        })();
+        (function () {
+            document.documentElement.classList.add("js");
+            var els = document.querySelectorAll(".rv");
+            if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                els.forEach(function (e) { e.classList.add("in"); });
+                return;
+            }
+            var io = new IntersectionObserver(function (es) {
+                es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+            }, { threshold: .12 });
+            els.forEach(function (e) { io.observe(e); });
+        })();
+    </script>
+</body>
+</html>
